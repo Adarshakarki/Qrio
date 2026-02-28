@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Qrio — Beautiful QR Codes</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg"/>
+  <link rel="apple-touch-icon" href="assets/logo.jpg"/>
+
+  <!-- SEO / social meta -->
+  <meta name="description" content="Free, open-source QR code generator. Create custom QR codes for URLs, WiFi, contacts, locations and more — with gradient colors, custom logos, and instant download."/>
+  <meta property="og:title" content="Qrio — Beautiful QR Codes"/>
+  <meta property="og:description" content="Free open-source QR generator with custom styles, gradients, logos, and a built-in scanner."/>
+  <meta property="og:image" content="assets/logo.jpg"/>
+  <meta property="og:type" content="website"/>
+  <meta name="twitter:card" content="summary"/>
+  <meta name="twitter:title" content="Qrio — Beautiful QR Codes"/>
+  <meta name="twitter:image" content="assets/logo.jpg"/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">
+          <img src="assets/logo.jpg" alt="Qrio logo">
+        </div>
+        <span class="brand-name">Qrio</span>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" title="Toggle theme">
+        <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- LEFT: Preview -->
+    <section class="panel panel-preview glass">
+      <div class="preview-header">
+        <span class="preview-label">Preview</span>
+        <span class="preview-size-tag">1000 × 1000 px</span>
+      </div>
+
+      <div class="qr-stage-wrap">
+        <div class="qr-stage" id="qr-stage">
+          <div class="qr-placeholder" id="qr-placeholder">
+            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="placeholder-icon"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>
+            <p>Your QR code<br/>will appear here</p>
+          </div>
+          <div id="qr-output"></div>
+          <div id="qr-output-next" style="opacity:0;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;"></div>
+        </div>
+      </div>
+
+      <div class="preview-actions" id="preview-actions" style="display:none">
+        <button class="action-btn primary" id="btn-download-png">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          Download PNG
+        </button>
+      </div>
+
+      <!-- Scanner tab content lives in preview too -->
+      <div class="scan-zone" id="scan-zone" style="display:none">
+        <div class="scan-drop" id="scan-drop">
+          <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect width="7" height="5" x="7" y="7" rx="1"/><rect width="7" height="5" x="7" y="12" rx="1"/></svg>
+          <p class="scan-drop-title">Drop a QR image here</p>
+          <p class="scan-drop-sub">or click to browse</p>
+          <input type="file" id="scan-input" accept="image/*" hidden/>
+        </div>
+        <div class="scan-result glass-inner" id="scan-result" style="display:none">
+          <p class="scan-result-label">Decoded</p>
+          <p class="scan-result-text" id="scan-result-text"></p>
+          <div class="scan-actions">
+            <button class="action-btn primary small" id="scan-copy">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              Copy
+            </button>
+            <a class="action-btn secondary small" id="scan-open" href="#" target="_blank" rel="noopener noreferrer" style="display:none">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              Open
+            </a>
+          </div>
+        </div>
+        <div class="scan-error" id="scan-error" style="display:none">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" x2="9" y1="9" y2="15"/><line x1="9" x2="15" y1="9" y2="15"/></svg>
+          No QR code detected in that image.
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Controls -->
+    <section class="panel panel-controls glass">
+      <div class="tab-bar">
+        <button class="tab active" data-tab="generate">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>
+          Generate
+        </button>
+        <button class="tab" data-tab="scan">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" x2="17" y1="12" y2="12"/></svg>
+          Scan
+        </button>
+      </div>
+
+      <!-- Generate tab -->
+      <div class="tab-content active" id="tab-generate">
+
+        <div class="field-group">
+          <label class="field-label">Type</label>
+          <div class="type-pills">
+            <button class="type-pill active" data-type="url">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              URL
+            </button>
+            <button class="type-pill" data-type="text">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/></svg>
+              Text
+            </button>
+            <button class="type-pill" data-type="wifi">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" x2="12.01" y1="20" y2="20"/></svg>
+              WiFi
+            </button>
+            <button class="type-pill" data-type="vcard">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              vCard
+            </button>
+            <button class="type-pill" data-type="image">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+              Image
+            </button>
+            <button class="type-pill" data-type="location">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Location
+            </button>
+          </div>
+        </div>
+
+        <!-- Form area with animated transitions -->
+        <div class="form-area" id="qr-form">
+
+          <div class="form-section active" id="form-url">
+            <div class="field-group">
+              <label class="field-label" for="url-input">Website URL</label>
+              <div class="input-wrap">
+                <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <input class="field-input" id="url-input" type="url" placeholder="https://example.com" autocomplete="off"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section" id="form-text">
+            <div class="field-group">
+              <label class="field-label" for="text-input">Plain Text</label>
+              <textarea class="field-input field-textarea" id="text-input" placeholder="Enter any text…" rows="4"></textarea>
+            </div>
+          </div>
+
+          <div class="form-section" id="form-wifi">
+            <div class="field-group">
+              <label class="field-label" for="wifi-ssid">Network Name (SSID)</label>
+              <div class="input-wrap">
+                <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" x2="12.01" y1="20" y2="20"/></svg>
+                <input class="field-input" id="wifi-ssid" type="text" placeholder="MyNetwork" autocomplete="off"/>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="wifi-pass">Password</label>
+              <div class="input-wrap">
+                <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input class="field-input" id="wifi-pass" type="text" placeholder="password123" autocomplete="off"/>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Encryption</label>
+              <div class="type-pills small">
+                <button class="type-pill active" data-enc="WPA">WPA/WPA2</button>
+                <button class="type-pill" data-enc="WEP">WEP</button>
+                <button class="type-pill" data-enc="nopass">None</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section" id="form-vcard">
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label" for="vc-first">First Name</label>
+                <input class="field-input" id="vc-first" type="text" placeholder="Rick"/>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="vc-last">Last Name</label>
+                <input class="field-input" id="vc-last" type="text" placeholder="Astley"/>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="vc-phone">Phone</label>
+              <div class="input-wrap">
+                <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44 2 2 0 0 1 3.6 1.26h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.86a16 16 0 0 0 6 6l1.06-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <input class="field-input" id="vc-phone" type="tel" placeholder="+1 14XXXXXXXXXX"/>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="vc-email">Email</label>
+              <div class="input-wrap">
+                <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <input class="field-input" id="vc-email" type="email" placeholder="hello@example.com"/>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label" for="vc-org">Organisation</label>
+                <input class="field-input" id="vc-org" type="text" placeholder="Company"/>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="vc-url">Website</label>
+                <input class="field-input" id="vc-url" type="url" placeholder="https://…"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section" id="form-image">
+            <div class="field-group">
+              <label class="field-label" for="img-url">Image URL</label>
+              <div class="input-wrap">
+                <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                <input class="field-input" id="img-url" type="url" placeholder="https://example.com/photo.jpg"/>
+              </div>
+            </div>
+            <p class="field-hint-text">Scanning this QR will open the image in a browser</p>
+          </div>
+
+          <div class="form-section" id="form-location">
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label" for="loc-lat">Latitude</label>
+                <input class="field-input" id="loc-lat" type="number" step="any" placeholder="44.8173"/>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="loc-lng">Longitude</label>
+                <input class="field-input" id="loc-lng" type="number" step="any" placeholder="-100.1939"/>
+              </div>
+            </div>
+            <button class="use-location-btn" id="use-location-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Use my current location
+            </button>
+          </div>
+        </div>
+
+        <!-- Style section -->
+        <div class="section-divider"><span>Style</span></div>
+
+        <!-- Dot shape -->
+        <div class="field-group">
+          <label class="field-label">Dot Shape</label>
+          <div class="dot-styles">
+            <button class="dot-btn active" data-dot="square" title="Square">
+              <svg viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="0"/></svg>
+            </button>
+            <button class="dot-btn" data-dot="rounded" title="Rounded">
+              <svg viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="4"/></svg>
+            </button>
+            <button class="dot-btn" data-dot="dots" title="Dots">
+              <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/></svg>
+            </button>
+            <button class="dot-btn" data-dot="classy" title="Classy">
+              <svg viewBox="0 0 20 20"><path d="M10 2 L18 10 L10 18 L2 10 Z"/></svg>
+            </button>
+            <button class="dot-btn" data-dot="extra-rounded" title="Extra Rounded">
+              <svg viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="8"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Colors -->
+        <div class="color-row">
+          <div class="field-group">
+            <label class="field-label">Foreground</label>
+            <div class="color-field">
+              <input type="color" id="fg-color" value="#000000" class="color-swatch"/>
+              <span class="color-hash">#</span>
+              <input type="text" class="color-hex-input" id="fg-hex-input" value="000000" maxlength="6" spellcheck="false"/>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Background</label>
+            <div class="color-field">
+              <input type="color" id="bg-color" value="#ffffff" class="color-swatch"/>
+              <span class="color-hash">#</span>
+              <input type="text" class="color-hex-input" id="bg-hex-input" value="ffffff" maxlength="6" spellcheck="false"/>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gradient -->
+        <div class="toggle-row">
+          <span class="field-label" style="margin:0">Gradient</span>
+          <label class="toggle">
+            <input type="checkbox" id="use-gradient"/>
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+        </div>
+        <div class="gradient-fields" id="gradient-fields">
+          <div class="color-row">
+            <div class="field-group">
+              <label class="field-label">Color 1</label>
+              <div class="color-field">
+                <input type="color" id="grad-1" value="#6366f1" class="color-swatch"/>
+                <span class="color-hash">#</span>
+                <input type="text" class="color-hex-input" id="grad-1-hex" value="6366f1" maxlength="6" spellcheck="false"/>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Color 2</label>
+              <div class="color-field">
+                <input type="color" id="grad-2" value="#ec4899" class="color-swatch"/>
+                <span class="color-hash">#</span>
+                <input type="text" class="color-hex-input" id="grad-2-hex" value="ec4899" maxlength="6" spellcheck="false"/>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Logo -->
+        <div class="field-group">
+          <label class="field-label">Center Logo <span class="field-hint">optional</span></label>
+          <div class="logo-upload-area" id="logo-upload-area">
+            <div class="logo-preview-wrap" id="logo-preview-wrap" style="display:none">
+              <img id="logo-preview-img" src="" alt="Logo preview"/>
+              <button class="logo-remove" id="logo-remove" title="Remove logo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+              </button>
+            </div>
+            <label class="upload-btn" id="logo-upload-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+              <span id="logo-label">Upload image</span>
+              <input type="file" id="logo-input" accept="image/*" hidden/>
+            </label>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Scan tab -->
+      <div class="tab-content" id="tab-scan">
+        <div class="scan-info-card glass-inner">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          Upload a QR code image on the left panel to decode its content instantly — no internet required.
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0/lib/qr-code-styling.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/qr.js"></script>
+  <script src="js/scanner.js"></script>
+</body>
+</html>
